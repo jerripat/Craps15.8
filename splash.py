@@ -1,30 +1,26 @@
-from tkinter import *
+import tkinter as tk
+
 import main
-from datetime import datetime
-splash_route = Tk()
-splash_route.title("Splash")
-splash_route.geometry("300x200")
-splash_route.configure(background="green")
-splash_label = Label(splash_route, text="Welcome to my Casino",fg="white",bg="green",font=("Helvetica", 16, "bold"))
-splash_label.pack(pady=20)
+
+
+splash = tk.Tk()
+splash.title("Splash")
+splash.geometry("300x200")
+splash.configure(bg="green")
+
+tk.Label(
+    splash,
+    text="Welcome to my Casino",
+    fg="white",
+    bg="green",
+    font=("Helvetica", 16, "bold"),
+).pack(pady=20)
 
 
 def main_window():
-    splash_route.destroy()
-    root = Tk()
-    root.title("Splash")
-    root.geometry("500x500")
+    splash.destroy()
+    main.main()
 
 
-splash_route.after(3000, main.main)
-
-
-
-
-
-
-
-mainloop()
-
-
-
+splash.after(3000, main_window)
+splash.mainloop()
