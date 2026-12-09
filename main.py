@@ -1,6 +1,6 @@
 import tkinter as tk
 from pathlib import Path
-from tkinter import simpledialog, ttk
+from tkinter import simpledialog, ttk, LabelFrame
 
 import logic
 
@@ -72,17 +72,33 @@ def main():
         text="Click Roll Dice to place your wager.",
         **label_style,
     )
-    status_label.pack(pady=10)
+    wager_frame = tk.LabelFrame(
+        root,
+        text="Game Status",
+        bg="light green",
+        fg="black",
+        font=("Helvetica", 12, "bold"),
+        padx=10,
+        pady=5,
+    )
+    wager_frame.pack(pady=10, padx=20, fill="x")
 
-    wager_label = tk.Label(root, text="Current Wager: *", **label_style)
+    wager_label_style = {**label_style, "bg": "light green", "fg": "black"}
+
+    wager_label = tk.Label(
+        wager_frame, text="Current Wager: *", **wager_label_style
+    )
     wager_label.pack(pady=5)
 
-    wager_result_label = tk.Label(root, text="Wager Result: *", **label_style)
+    wager_result_label = tk.Label(
+        wager_frame, text="Wager Result: *", **wager_label_style
+    )
     wager_result_label.pack(pady=5)
 
-    running_total_label = tk.Label(root, text="Running Total: $0", **label_style)
+    running_total_label = tk.Label(
+        wager_frame, text="Running Total: $0", **wager_label_style
+    )
     running_total_label.pack(pady=5)
-
     def on_roll():
         nonlocal point, wager, running_total
 
